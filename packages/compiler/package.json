@@ -1,0 +1,9 @@
+{
+  "name": "@aid20/compiler",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "dependencies": { "@aid20/schema": "workspace:*", "@aid20/engine": "workspace:*", "@aid20/kb": "workspace:*" }
+}

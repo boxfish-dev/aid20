@@ -19,7 +19,7 @@ Legend: 🧑 = needs an owner action (apply, GitHub settings, or a PR) before it
   *Verify:* `pnpm install --frozen-lockfile` succeeds; `git check-ignore` confirms `.env`, `x.tfstate`, `x.tfvars`, `backend.hcl`, `x.pdf` are ignored and `x.tfvars.example`, `.terraform.lock.hcl` are not.
   *Satisfies:* R1.5, R1.6, R12.1, R12.2
 
-- [ ] **2. TypeScript config and package skeletons**
+- [x] **2. TypeScript config and package skeletons**
   `tsconfig.base.json`, root solution `tsconfig.json`, seven packages each with `package.json`, `tsconfig.json`, `src/index.ts`; internal `workspace:*` deps per the design table; `typescript` + `@types/node` dev deps; `typecheck` scripts.
   *Verify:* `pnpm typecheck` passes; adding `process.env.X` to `packages/engine/src/index.ts` makes it fail (then revert); adding it to `packages/kb` doesn't.
   *Satisfies:* R1.1–R1.4, R2.1–R2.4

@@ -6,5 +6,11 @@
   "engines": {
     "node": ">=22 <23"
   },
-  "scripts": {}
+  "scripts": {
+    "typecheck": "pnpm -r --parallel typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "7.0.2"
+  }
 }
