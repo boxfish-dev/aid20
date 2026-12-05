@@ -10,7 +10,7 @@ Follow the sections in order the first time. Later sections are filled in as the
 |---|---|---|
 | 1 | [Install Terraform](#1-install-terraform) | ready |
 | 2 | [Configure the AWS profile](#2-configure-the-aws-profile) | ready |
-| 3 | [Apply bootstrap](#3-apply-bootstrap) | arrives with M0 task 9 |
+| 3 | [Apply bootstrap](#3-apply-bootstrap) | ready |
 | 4 | [Initialise and apply envs/dev](#4-initialise-and-apply-envsdev) | arrives with M0 task 10 |
 | 5 | [Enable CI plans](#5-enable-ci-plans) | arrives with M0 task 13 |
 
@@ -70,7 +70,54 @@ If a Terraform command fails with an expired-token or "no valid credential sourc
 
 ## 3. Apply bootstrap
 
-_Arrives with M0 task 9._ Creates the S3 bucket that holds all other Terraform state, plus a monthly AWS Budgets alert. Uses **local** state and is applied once.
+Creates the S3 bucket that stores all other Terraform state, and a monthly AWS Budgets cost alert. Details: `infra/bootstrap/README.md`. Done **once**. Bootstrap uses **local** state: the record of what it created is the file `infra/bootstrap/terraform.tfstate` on your machine.
+
+**3.1 Set your alert email** (the file is git-ignored):
+```sh
+cd infra/bootstrap
+cp terraform.tfvars.example terraform.tfvars
+# edit terraform.tfvars: set budget_alert_email; optionally change monthly_budget_usd (default 10)
+```
+
+**3.2 Initialise** (downloads the AWS provider at the version in `.terraform.lock.hcl`):
+```sh
+export AWS_PROFILE=aid20
+aws sso login --profile aid20     # if your session expired
+terraform init
+```
+
+**3.3 Plan and read it.** `plan` changes nothing; it shows what `apply` would do.
+```sh
+terraform plan -out=bootstrap.tfplan
+```
+Check before applying:
+- [ ] The last line is `Plan: 8 to add, 0 to change, 0 to destroy.`
+- [ ] 7 resources are `aws_s3_bucket*.state` and 1 is `aws_budgets_budget.monthly_cost`.
+- [ ] `bucket = "aid20-tfstate-<your 12-digit account ID>"`.
+- [ ] The budget shows `limit_amount = "10"` (or your value) and the email shows as `(sensitive value)`.
+- [ ] Nothing says `destroy` or `must be replaced`.
+
+`-out` saves exactly this plan, so the apply below can't do anything you didn't review.
+
+**3.4 Apply:**
+```sh
+terraform apply bootstrap.tfplan
+rm bootstrap.tfplan
+terraform output                  # state_bucket_name, state_bucket_arn, aws_region
+```
+Keep the `state_bucket_name` value handy: §4 and §5 use it.
+
+**3.5 Back up the state file.** Copy `infra/bootstrap/terraform.tfstate` to your password manager or a private backup. It's git-ignored and exists only on this machine. If it's lost, nothing in AWS breaks, but the bucket and budget have to be re-adopted with `terraform import` before bootstrap can manage them again. Re-back it up after any later bootstrap apply.
+
+**3.6 Spot-check in AWS** (optional):
+```sh
+BUCKET=$(terraform output -raw state_bucket_name)
+aws s3api get-bucket-versioning --bucket "$BUCKET"        # "Status": "Enabled"
+aws s3api get-public-access-block --bucket "$BUCKET"      # all four true
+aws budgets describe-budgets --account-id "$(aws sts get-caller-identity --query Account --output text)" \
+  --query 'Budgets[].BudgetName'                           # ["aid20-monthly-cost"]
+```
+Budget alerts go straight to the email address; there's no subscription to confirm. The first email arrives only when a threshold is crossed.
 
 ## 4. Initialise and apply envs/dev
 

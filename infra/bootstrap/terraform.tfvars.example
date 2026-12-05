@@ -1,5 +1,10 @@
-# Copy to terraform.tfvars (git-ignored) and fill in. Only set what you want to change from
-# the defaults in variables.tf.
+# Copy to terraform.tfvars (git-ignored) and fill in:
+#   cp terraform.tfvars.example terraform.tfvars
+# Only budget_alert_email is required; the rest show the defaults from variables.tf.
 
-# aws_region                    = "us-west-2"
-# state_noncurrent_version_days = 90
+budget_alert_email = "you@example.com"
+
+# aws_region                     = "us-west-2"
+# state_noncurrent_version_days  = 90
+# monthly_budget_usd             = 10
+# budget_alert_threshold_percent = 80

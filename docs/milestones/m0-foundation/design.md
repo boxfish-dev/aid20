@@ -180,7 +180,7 @@ describe("@aid20/engine", () => {
 ```
 
 ### 3.5 Other files
-- `.gitignore` (R12.1): `node_modules/`, `dist/`, `coverage/`, `.env*` (except `.env.example`), `*.log`, `.DS_Store`, `.terraform/`, `*.tfstate`, `*.tfstate.*`, `*.tfvars` + `!*.tfvars.example`, `backend.hcl` + `!backend.hcl.example`, `crash.log`, `*.pdf`.
+- `.gitignore` (R12.1): `node_modules/`, `dist/`, `coverage/`, `.env*` (except `.env.example`), `*.log`, `.DS_Store`, `.terraform/`, `*.tfstate`, `*.tfstate.*`, `*.tfvars` + `!*.tfvars.example`, `backend.hcl` + `!backend.hcl.example`, `crash.log`, `*.tfplan` (saved plans can hold sensitive values; added in task 9), `*.pdf`.
 - `.editorconfig`: UTF-8, LF, final newline, 2 spaces (Terraform convention is also 2 spaces).
 
 ## 4. Code CI: `.github/workflows/ci.yml` (R5.2, R6)

@@ -162,3 +162,40 @@ resource "aws_s3_bucket_lifecycle_configuration" "state" {
   # Lifecycle rules for non-current versions need versioning switched on first.
   depends_on = [aws_s3_bucket_versioning.state]
 }
+
+# ---------------------------------------------------------------------------------------------
+# Cost alert
+#
+# An AWS Budgets budget tracks the whole account's spend for the month and emails when it
+# crosses a threshold. It's an ALERT, not a cap: AWS never stops resources because of it.
+# The first two budgets in an account are free.
+# ---------------------------------------------------------------------------------------------
+
+resource "aws_budgets_budget" "monthly_cost" {
+  name         = "aid20-monthly-cost"
+  budget_type  = "COST"
+  time_unit    = "MONTHLY"
+  limit_amount = tostring(var.monthly_budget_usd) # the API takes the amount as a string
+  limit_unit   = "USD"
+
+  # A `notification` block may appear several times; each one is a separate alert.
+
+  # 1. Money actually spent this month has passed N % of the budget.
+  notification {
+    notification_type          = "ACTUAL"
+    comparison_operator        = "GREATER_THAN"
+    threshold                  = var.budget_alert_threshold_percent
+    threshold_type             = "PERCENTAGE"
+    subscriber_email_addresses = [var.budget_alert_email]
+  }
+
+  # 2. AWS's forecast for the month's total is over the full budget. This usually fires
+  #    days earlier than the actual-spend alert, while there's still time to react.
+  notification {
+    notification_type          = "FORECASTED"
+    comparison_operator        = "GREATER_THAN"
+    threshold                  = 100
+    threshold_type             = "PERCENTAGE"
+    subscriber_email_addresses = [var.budget_alert_email]
+  }
+}

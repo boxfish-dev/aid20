@@ -10,6 +10,9 @@ Creates the account-level foundations that every other Terraform root depends on
 |---|---|---|---|
 | `aws_region` | string | `us-west-2` | Region for the state bucket. Must match `region` in `envs/*/backend.tf`. |
 | `state_noncurrent_version_days` | number | `90` | Days to keep previous versions of state files before S3 deletes them (minimum 1). |
+| `monthly_budget_usd` | number | `10` | Monthly cost budget for the whole account, in USD. Alerts only. |
+| `budget_alert_threshold_percent` | number | `80` | Email when actual spend passes this % of the budget. |
+| `budget_alert_email` | string (sensitive) | **required** | Address for budget alerts. Set it in `terraform.tfvars`, never in git. |
 
 ## Outputs
 
@@ -33,6 +36,6 @@ Creates the account-level foundations that every other Terraform root depends on
 | `aws_s3_bucket_policy.state` | Denies any request not made over TLS. |
 | `aws_s3_bucket_lifecycle_configuration.state` | Deletes old state versions after `state_noncurrent_version_days`; cleans up abandoned uploads after 7 days. |
 
-The budget alert arrives in M0 task 9.
+**Cost alert** `aid20-monthly-cost` (`aws_budgets_budget.monthly_cost`): a monthly budget for the whole account (default $10) that emails `budget_alert_email` when **actual** spend passes 80 % of it, or when AWS **forecasts** the month will exceed 100 %. It's an alert, not a spending cap.
 
-**Cost:** state files are a few KB each, so the bucket costs cents per month at most.
+**Cost:** state files are a few KB each, so the bucket costs cents per month at most. The first two AWS Budgets in an account are free.
