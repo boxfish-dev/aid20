@@ -29,7 +29,7 @@ Legend: 🧑 = needs an owner action (apply, GitHub settings, or a PR) before it
   *Verify:* `pnpm lint` passes; a `new Date()` in engine source fails lint, the same line in `packages/kb` doesn't.
   *Satisfies:* R3.1–R3.4
 
-- [ ] **4. Vitest and `pnpm check`**
+- [x] **4. Vitest and `pnpm check`**
   Root `vitest.config.ts` with projects, one smoke test per package, `test` and `check` scripts.
   *Verify:* `pnpm test` reports 7 passing tests across 7 projects; `pnpm check` passes; breaking one assertion makes `pnpm check` exit non-zero.
   *Satisfies:* R4.1–R4.3, R5.1
