@@ -32,7 +32,7 @@ If a spec and the code disagree, or a spec is ambiguous, **stop and ask** rather
 6. **Stable IDs are a contract.** Never rename a field or rule ID casually; corrections, overlays and citations depend on them.
 
 ## Stack
-- TypeScript everywhere, strict mode. Node 22 LTS. pnpm workspaces.
+- TypeScript everywhere, strict mode. Node 26 LTS (ADR 0014). pnpm workspaces.
 - Schemas: zod v4 (types + JSON Schema export).
 - Expressions: CEL via `@marcbachmann/cel-js`.
 - Tests: Vitest. Lint/format: Biome.

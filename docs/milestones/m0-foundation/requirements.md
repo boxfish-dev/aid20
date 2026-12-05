@@ -16,8 +16,8 @@ Acceptance criteria use EARS style. "The workspace" means the pnpm monorepo; "th
 - **R1.2** Each package SHALL be named `@aid20/<dir-name>`, be `private: true`, have `type: "module"`, and expose a single entry point `src/index.ts`.
 - **R1.3** Each package SHALL declare its internal dependencies with `workspace:*` exactly as the architecture's dependency rules allow, and no others.
 - **R1.4** M0 packages SHALL have no third-party runtime dependencies. Dev tooling lives in the root `package.json`.
-- **R1.5** WHEN `pnpm install --frozen-lockfile` is run on a clean checkout with Node 22, THE workspace SHALL install without errors or prompts.
-- **R1.6** THE root `package.json` SHALL pin the pnpm version (`packageManager`) and require Node 22 (`engines.node`), and the repo SHALL contain a `.node-version` file with the Node major version.
+- **R1.5** WHEN `pnpm install --frozen-lockfile` is run on a clean checkout with Node 26 (ADR 0014), THE workspace SHALL install without errors or prompts.
+- **R1.6** THE root `package.json` SHALL pin the pnpm version (`packageManager`) and require Node 26 (`engines.node`), and the repo SHALL contain a `.node-version` file with the Node major version.
 
 ## R2. TypeScript strict
 **As** a developer, **I want** strict type checking across all packages, **so that** errors are caught before tests run.

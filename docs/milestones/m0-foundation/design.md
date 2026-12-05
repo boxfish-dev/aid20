@@ -13,7 +13,7 @@ Satisfies: `requirements.md` (R1–R13). Open questions and assumptions are at t
 ├── package.json              root: scripts + all dev tooling, packageManager, engines
 ├── pnpm-workspace.yaml       packages: apps/*, packages/*
 ├── pnpm-lock.yaml
-├── .node-version             22
+├── .node-version             26
 ├── .gitignore
 ├── .editorconfig             indentation/newlines for editors Biome doesn't cover (md, yaml, tf)
 ├── biome.json
@@ -96,7 +96,7 @@ M1 deletes these placeholders.
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.26.0",
-  "engines": { "node": ">=22 <23" },
+  "engines": { "node": ">=26 <27" },
   "scripts": {
     "lint": "biome check .",
     "format": "biome check --write .",
@@ -108,7 +108,7 @@ M1 deletes these placeholders.
     "@biomejs/biome": "<exact>",
     "typescript": "<exact>",
     "vitest": "<exact>",
-    "@types/node": "^22"
+    "@types/node": "^26"
   }
 }
 ```
@@ -419,5 +419,5 @@ Per `infra/AGENTS.md`, the first occurrence of each concept gets a short "what a
 - **Q9. Action pinning.** **Decided (2026-12-04): proposal accepted.** Actions pinned to major tags (`@v4`). SHA pinning is more secure against tag hijacking but noisier. Proposal: major tags for now, from GitHub/HashiCorp/AWS/pnpm only.
 - **Q10. Budget.** **Decided:** `monthly_budget_usd = 10`, alerts at 80 % actual and 100 % forecast; email set in `terraform.tfvars`. It's an alert, not a spending cap. Expected M0–M3 spend is well under $10. Revisit at the start of M4, when Bedrock Converse calls from chat development become the main cost.
 - **Q11. Terraform locally.** **Resolved (2026-12-04):** Terraform and tfenv are installed in `~/.local/bin`, visible to the agent. Original note: not installed yet. VS Code runs as a **Flatpak**, so the agent's shell can't see binaries in the host's `/usr/bin` (where apt installs them). **Recommendation:** install Terraform into `~/.local/bin` (via tfenv or the plain release binary), which is visible both in a host terminal and inside the VS Code sandbox. `infra/.terraform-version` pins the version for tfenv and CI. Until it's installed, CI's `validate` job is the only Terraform check.
-- **Q12. Tool versions.** **Decided:** pnpm started at `11.7.0` (the installed version) and was upgraded to `12.26.0` on 2026-12-04 at the owner's request; none of pnpm 12's breaking changes apply to this repo. Node 22. TypeScript, Biome and Vitest: latest stable at task time, pinned exactly.
+- **Q12. Tool versions.** **Decided:** pnpm started at `11.7.0` (the installed version) and was upgraded to `12.26.0` on 2026-12-04 at the owner's request; none of pnpm 12's breaking changes apply to this repo. Node started at 22 and was upgraded to 26 LTS on 2026-12-04 (ADR 0014). TypeScript, Biome and Vitest: latest stable at task time, pinned exactly.
 - **Q13. AGENTS.md nested list.** **Decided and done:** root `AGENTS.md` now lists `infra/AGENTS.md` and `packages/engine/AGENTS.md` under "Read before working". Task 16 still adds the full Commands section and the `infra/AGENTS.md` rule about extending the CI plan role's read policy.
