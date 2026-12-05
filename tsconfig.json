@@ -1,0 +1,14 @@
+{
+  // "Solution" file: checks nothing itself (files: []), only points at each package's
+  // own tsconfig so editors and `tsc -b` pick up per-package settings.
+  "files": [],
+  "references": [
+    { "path": "packages/schema" },
+    { "path": "packages/engine" },
+    { "path": "packages/ui" },
+    { "path": "packages/kb" },
+    { "path": "packages/compiler" },
+    { "path": "apps/web" },
+    { "path": "apps/api" }
+  ]
+}
