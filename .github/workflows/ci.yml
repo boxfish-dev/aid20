@@ -1,0 +1,46 @@
+# Code CI: the same steps as `pnpm check`, split up so the failing stage is obvious.
+# See docs/milestones/m0-foundation/design.md §4. Needs no secrets and no AWS access.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege: the job only reads the repo.
+permissions:
+  contents: read
+
+# A newer push to the same branch/PR cancels the run it supersedes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      # Installs the pnpm version from package.json "packageManager" (11.7.0).
+      - uses: pnpm/action-setup@v6
+
+      # Node major from .node-version; caches the pnpm store keyed on pnpm-lock.yaml.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      # Fails if pnpm-lock.yaml is out of date with package.json files.
+      - run: pnpm install --frozen-lockfile
+
+      # Read-only flavour of `biome check` that adds inline PR annotations.
+      - name: Lint (biome)
+        run: pnpm exec biome ci .
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test

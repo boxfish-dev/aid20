@@ -36,7 +36,7 @@ Legend: 🧑 = needs an owner action (apply, GitHub settings, or a PR) before it
 
 ## Code CI
 
-- [ ] **5. `ci.yml`** 🧑
+- [x] **5. `ci.yml`** 🧑
   Workflow per design §4.
   *Verify:* locally, `pnpm check` passes. On GitHub: a PR shows the `ci / check` job green; a push to `main` runs it too.
   *Satisfies:* R5.2, R6.1–R6.5
