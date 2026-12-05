@@ -48,7 +48,7 @@ Legend: 🧑 = needs an owner action (apply, GitHub settings, or a PR) before it
   *Verify:* README instructions read in order; `terraform version` matches `.terraform-version` on the owner's machine.
   *Satisfies:* R11.8, R13.3 (partial)
 
-- [ ] **7. Bootstrap: versions, provider, variables, outputs skeleton**
+- [x] **7. Bootstrap: versions, provider, variables, outputs skeleton**
   `bootstrap/versions.tf`, provider with `default_tags`, `aws_caller_identity`, `variables.tf`, `outputs.tf`, `terraform.tfvars.example`, `README.md`; generate and commit `.terraform.lock.hcl` (`terraform providers lock` for linux_amd64 + the owner's platform). Teaching comments for each concept.
   *Verify:* `terraform fmt -check -recursive infra`; `terraform -chdir=infra/bootstrap init -backend=false && terraform -chdir=infra/bootstrap validate`.
   *Satisfies:* R7.1, R7.7, R12.2, R13.2

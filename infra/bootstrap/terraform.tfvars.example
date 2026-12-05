@@ -1,0 +1,4 @@
+# Copy to terraform.tfvars (git-ignored) and fill in. Only set what you want to change from
+# the defaults in variables.tf.
+
+# aws_region = "us-west-2"
