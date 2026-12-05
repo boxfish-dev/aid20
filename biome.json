@@ -1,0 +1,75 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": ["**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs,json,jsonc}"]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double"
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["packages/engine/src/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noNodejsModules": {
+              "level": "error"
+            }
+          },
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "Date": "The engine is pure: no clock. Times arrive as event data. See packages/engine/AGENTS.md."
+                }
+              }
+            },
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "aws-sdk": "The engine is pure: no AWS SDK. See packages/engine/AGENTS.md."
+                },
+                "patterns": [
+                  {
+                    "group": ["@aws-sdk/*"],
+                    "message": "The engine is pure: no AWS SDK. See packages/engine/AGENTS.md."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
