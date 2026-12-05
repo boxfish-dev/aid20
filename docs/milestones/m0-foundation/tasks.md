@@ -60,7 +60,7 @@ Legend: 🧑 = needs an owner action (apply, GitHub settings, or a PR) before it
 
 - [ ] **9. Bootstrap: budget alert, then owner applies** 🧑
   `aws_budgets_budget` with two notifications; README section "Apply bootstrap".
-  *Verify:* fmt + validate. **Owner:** copy `terraform.tfvars.example` → `terraform.tfvars`, set the email, then `init` / `plan` / `apply` (exact commands and plan checklist given at hand-off). Confirm the AWS Budgets subscription email.
+  *Verify:* fmt + validate. **Owner:** copy `terraform.tfvars.example` → `terraform.tfvars`, set the email, then follow `infra/README.md` §3 (`init`, `plan -out`, checklist, `apply`, back up the state file). Budgets emails the address directly; there is no subscription to confirm.
   *Satisfies:* R8.1–R8.4
 
 ## `envs/dev` backend

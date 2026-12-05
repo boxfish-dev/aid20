@@ -23,3 +23,40 @@ variable "state_noncurrent_version_days" {
     error_message = "state_noncurrent_version_days must be at least 1."
   }
 }
+
+variable "monthly_budget_usd" {
+  description = "Monthly AWS cost budget in USD for the whole account. Alerts only; nothing is stopped."
+  type        = number
+  default     = 10
+
+  validation {
+    condition     = var.monthly_budget_usd > 0
+    error_message = "monthly_budget_usd must be greater than 0."
+  }
+}
+
+variable "budget_alert_threshold_percent" {
+  description = "Email when ACTUAL spend this month passes this percentage of the budget."
+  type        = number
+  default     = 80
+
+  validation {
+    condition     = var.budget_alert_threshold_percent > 0 && var.budget_alert_threshold_percent <= 100
+    error_message = "budget_alert_threshold_percent must be between 1 and 100."
+  }
+}
+
+# No default: you must set it in terraform.tfvars (git-ignored), so a real address is never
+# committed. `sensitive = true` makes Terraform print "(sensitive value)" instead of the
+# address in plan/apply output and logs. (It is still stored in plain text in the state file,
+# which is one more reason state lives only in the private, encrypted bucket or on your disk.)
+variable "budget_alert_email" {
+  description = "Email address that receives the budget alerts."
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = can(regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", var.budget_alert_email))
+    error_message = "budget_alert_email must look like an email address."
+  }
+}

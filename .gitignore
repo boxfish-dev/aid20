@@ -22,6 +22,8 @@ coverage/
 backend.hcl
 !backend.hcl.example
 crash.log
+# Saved plans (`terraform plan -out=...`) can contain sensitive values.
+*.tfplan
 
 # Rulebook PDFs are never committed (ADR 0012); they live in the KB source bucket.
 *.pdf
