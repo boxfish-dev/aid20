@@ -43,7 +43,7 @@ Legend: 🧑 = needs an owner action (apply, GitHub settings, or a PR) before it
 
 ## Terraform bootstrap
 
-- [ ] **6. Infra groundwork**
+- [x] **6. Infra groundwork**
   `infra/.terraform-version`, `infra/README.md` skeleton (install Terraform, AWS profile, order of operations; later sections filled in by tasks 9, 10, 13).
   *Verify:* README instructions read in order; `terraform version` matches `.terraform-version` on the owner's machine.
   *Satisfies:* R11.8, R13.3 (partial)
