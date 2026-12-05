@@ -24,7 +24,7 @@ Legend: 🧑 = needs an owner action (apply, GitHub settings, or a PR) before it
   *Verify:* `pnpm typecheck` passes; adding `process.env.X` to `packages/engine/src/index.ts` makes it fail (then revert); adding it to `packages/kb` doesn't.
   *Satisfies:* R1.1–R1.4, R2.1–R2.4
 
-- [ ] **3. Biome**
+- [x] **3. Biome**
   `biome.json` with formatter, recommended rules, VCS integration, and the `packages/engine` override (`Date`, `node:*`, `@aws-sdk/*`); `lint` and `format` scripts.
   *Verify:* `pnpm lint` passes; a `new Date()` in engine source fails lint, the same line in `packages/kb` doesn't.
   *Satisfies:* R3.1–R3.4

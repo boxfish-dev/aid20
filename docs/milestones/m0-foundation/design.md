@@ -155,12 +155,14 @@ The root `tsconfig.json` is a "solution" file with `files: []` and `references` 
 ### 3.3 Biome (R3)
 Single `biome.json` at the root (Biome 2.x):
 - Formatter on, 2-space indent, line width 100, double quotes (Biome defaults otherwise).
-- Linter: `recommended` rules.
+- Linter: `recommended` rules (`"preset": "recommended"` in Biome 2.6).
 - VCS integration on (respects `.gitignore`).
+- **Scope:** `files.includes` limits Biome to TS/JS/JSON files (R3.1). Biome 2.6 can also format Markdown and YAML; that's deliberately off so docs aren't reformatted. `.editorconfig` covers them instead.
 - **Override for `packages/engine/src/**`** (R3.4):
   - `style/noRestrictedGlobals` with `Date` denied (message points to `packages/engine/AGENTS.md`).
-  - `style/noRestrictedImports` denying `node:*` built-ins and the AWS SDK.
-  - `Math.random` isn't a global, so Biome can't target it directly. M0 accepts this gap; a check for it fits naturally in M1 alongside the engine code (noted as Q8).
+  - `correctness/noNodejsModules` for Node built-ins. It catches both `node:fs` and bare `fs`, which is stronger than a `node:*` import pattern.
+  - `style/noRestrictedImports` denying `aws-sdk` and `@aws-sdk/*`.
+  - `Math.random` isn't a global, so `noRestrictedGlobals` can't target it. Biome 2.6's `noJsRestrictedProperties` could, but it's still a nursery (unstable) rule. M0 accepts this gap; a check for it fits naturally in M1 alongside the engine code (noted as Q8).
 
 ### 3.4 Vitest (R4)
 Root `vitest.config.ts` uses Vitest **projects**: one project per package (glob `apps/*`, `packages/*`), so `pnpm test` is a single process that runs everything (R4.1). Default environment is `node` everywhere in M0 (R4.3); `jsdom`/browser mode is added in M2 when there are components.

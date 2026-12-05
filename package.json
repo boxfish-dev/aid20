@@ -7,9 +7,12 @@
     "node": ">=22 <23"
   },
   "scripts": {
+    "lint": "biome check .",
+    "format": "biome check --write .",
     "typecheck": "pnpm -r --parallel typecheck"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@types/node": "^22.20.7",
     "typescript": "7.0.2"
   }
