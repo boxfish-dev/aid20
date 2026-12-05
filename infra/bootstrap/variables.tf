@@ -11,3 +11,15 @@ variable "aws_region" {
   type        = string
   default     = "us-west-2"
 }
+
+variable "state_noncurrent_version_days" {
+  description = "Days to keep previous versions of state files after they're replaced, before S3 deletes them."
+  type        = number
+  default     = 90
+
+  # A `validation` block rejects bad values at plan time with a readable message.
+  validation {
+    condition     = var.state_noncurrent_version_days >= 1
+    error_message = "state_noncurrent_version_days must be at least 1."
+  }
+}

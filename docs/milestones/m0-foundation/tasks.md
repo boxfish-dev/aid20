@@ -53,7 +53,7 @@ Legend: 🧑 = needs an owner action (apply, GitHub settings, or a PR) before it
   *Verify:* `terraform fmt -check -recursive infra`; `terraform -chdir=infra/bootstrap init -backend=false && terraform -chdir=infra/bootstrap validate`.
   *Satisfies:* R7.1, R7.7, R12.2, R13.2
 
-- [ ] **8. Bootstrap: state bucket**
+- [x] **8. Bootstrap: state bucket**
   Bucket, versioning, SSE, public access block, ownership controls, TLS-only bucket policy, lifecycle rule, `prevent_destroy`; outputs `state_bucket_name`, `state_bucket_arn`, `aws_region`.
   *Verify:* fmt + validate as in task 7.
   *Satisfies:* R7.2–R7.6
