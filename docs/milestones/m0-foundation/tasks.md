@@ -14,7 +14,7 @@ Legend: 🧑 = needs an owner action (apply, GitHub settings, or a PR) before it
 
 ## Workspace and tooling
 
-- [ ] **1. Repo hygiene and root package.json**
+- [x] **1. Repo hygiene and root package.json**
   `.gitignore`, `.editorconfig`, `.node-version`, `pnpm-workspace.yaml`, root `package.json` (name, `packageManager`, `engines`, empty scripts), `pnpm install` produces `pnpm-lock.yaml`. (`git init` already done during spec review.)
   *Verify:* `pnpm install --frozen-lockfile` succeeds; `git check-ignore` confirms `.env`, `x.tfstate`, `x.tfvars`, `backend.hcl`, `x.pdf` are ignored and `x.tfvars.example`, `.terraform.lock.hcl` are not.
   *Satisfies:* R1.5, R1.6, R12.1, R12.2

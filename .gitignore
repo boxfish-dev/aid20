@@ -1,0 +1,27 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment files (secrets). Commit an .env.example instead.
+.env*
+!.env.example
+
+# Logs and OS noise
+*.log
+.DS_Store
+
+# Terraform: provider downloads, state (may contain secrets), real variable values.
+# .terraform.lock.hcl is NOT ignored: it pins provider versions and is committed.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+backend.hcl
+!backend.hcl.example
+crash.log
+
+# Rulebook PDFs are never committed (ADR 0012); they live in the KB source bucket.
+*.pdf
